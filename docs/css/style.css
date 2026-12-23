@@ -1,0 +1,367 @@
+:root {
+  --paper: #f3ebdd;
+  --paper2: #e6d9c3;
+  --ink: #2a2933;
+  --ink-soft: #5a5764;
+  --navy: #33425f;
+  --rose: #a86b6c;
+  --red: #e0373d;
+  --night: #1d2130;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0f0e15;
+  color: var(--ink);
+  font:
+    16px/1.5 'Be Vietnam Pro',
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+canvas#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- Phòng chờ ---------- */
+#lobby {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+    max(5vw, env(safe-area-inset-left));
+  overflow-y: auto;
+}
+#lobby[hidden] {
+  display: none;
+}
+.card {
+  width: min(440px, 100%);
+  background: rgba(243, 235, 221, 0.97);
+  border-radius: 18px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 18px 50px rgba(5, 4, 12, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card.small {
+  width: min(380px, 92vw);
+  text-align: center;
+}
+h1 {
+  margin: 0;
+  font:
+    italic 700 44px/1.05 'Playfair Display',
+    Georgia,
+    serif;
+  color: var(--ink);
+}
+.sub {
+  margin: -4px 0 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.thread {
+  height: 10px;
+  background:
+    radial-gradient(circle at 0 50%, var(--red) 3px, transparent 4px),
+    radial-gradient(circle at 100% 50%, var(--red) 3px, transparent 4px),
+    linear-gradient(var(--red), var(--red)) center / calc(100% - 6px) 2px no-repeat;
+  margin: 2px 0 6px;
+}
+#menuMain,
+#menuRoom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#menuMain[hidden],
+#menuRoom[hidden] {
+  display: none;
+}
+button {
+  font:
+    600 16px 'Be Vietnam Pro',
+    system-ui,
+    sans-serif;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(42, 41, 51, 0.25);
+  background: #fbf7ef;
+  color: var(--ink);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    background 0.2s;
+}
+button:active {
+  transform: scale(0.98);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--navy);
+  color: #fbf7ef;
+  border-color: var(--navy);
+}
+button.primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.small {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+button[hidden] {
+  display: none;
+}
+.join {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+input,
+select {
+  font:
+    600 18px 'Be Vietnam Pro',
+    system-ui,
+    sans-serif;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(42, 41, 51, 0.25);
+  background: #fffdf8;
+  color: var(--ink);
+  padding: 8px 14px;
+}
+#codeIn {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-align: center;
+}
+#linkOut {
+  font-size: 14px;
+}
+#linkOut[hidden] {
+  display: none;
+}
+.hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.status {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 15px;
+  color: var(--ink);
+}
+.status:empty {
+  display: none;
+}
+.code {
+  font-size: 15px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.code b {
+  font-size: 40px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+.code[hidden],
+.roles[hidden],
+.stage[hidden],
+.keys[hidden] {
+  display: none;
+}
+.roles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+b.minh {
+  color: var(--navy);
+}
+b.thu {
+  color: var(--rose);
+}
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Nút trong game ---------- */
+#hudBtns {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  display: flex;
+  gap: 8px;
+}
+#hudBtns {
+  pointer-events: none;
+}
+#hudBtns button {
+  pointer-events: auto;
+}
+#hudBtns[hidden] {
+  display: none;
+}
+#hudBtns button {
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(243, 235, 221, 0.18);
+  border: 1px solid rgba(243, 235, 221, 0.3);
+}
+#hudBtns svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#hudBtns svg path {
+  stroke: #fbf7ef;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: #fbf7ef;
+}
+#hudBtns svg path[fill='none'],
+#hudBtns svg .wave {
+  fill: none;
+}
+#btnMute.off .wave {
+  display: none;
+}
+#btnQuit.armed {
+  background: var(--red);
+}
+
+/* ---------- Thông báo mạng ---------- */
+#netOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 8, 16, 0.55);
+}
+#netOverlay[hidden] {
+  display: none;
+}
+#netOverlay p {
+  margin: 0;
+}
+
+/* ---------- Xoay ngang ---------- */
+#rotate {
+  display: none;
+}
+@media (orientation: portrait) {
+  body.playing #rotate {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background: var(--night);
+    color: #fbf7ef;
+    text-align: center;
+    font-size: 20px;
+  }
+  #rotate svg {
+    width: 80px;
+    height: 80px;
+    stroke: #fbf7ef;
+    stroke-width: 1.5;
+    animation: tilt 2s ease-in-out infinite;
+  }
+  #lobby {
+    justify-content: center;
+    padding-left: 16px;
+  }
+}
+@keyframes tilt {
+  0%,
+  30% {
+    transform: rotate(0);
+  }
+  60%,
+  100% {
+    transform: rotate(90deg);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .card {
+    padding: 16px 20px;
+    gap: 8px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  .hint {
+    display: none;
+  }
+  button,
+  input,
+  select {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rotate svg {
+    animation: none;
+  }
+  button {
+    transition: none;
+  }
+}
+/* Điện thoại: ẩn chế độ chơi chung bàn phím */
+@media (pointer: coarse) and (hover: none) {
+  #btnLocal { display: none; }
+}
